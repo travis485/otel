@@ -808,7 +808,7 @@ func TestAccumulateDeltaToCumulativeExponentialHistogram(t *testing.T) {
 
 func TestAccumulateExponentialHistogramZeroThresholds(t *testing.T) {
 	appendDeltaNativeWithZeroThreshold := func(startTs, ts time.Time, scale, posOff int32, pos []uint64, negOff int32, neg []uint64,
-		zeroCount, count uint64, sum float64, zeroThreshold float64, metrics pmetric.MetricSlice,
+		zeroCount, count uint64, sum, zeroThreshold float64, metrics pmetric.MetricSlice,
 	) pmetric.Metric {
 		metric := metrics.AppendEmpty()
 		metric.SetName("test_native_hist_zero_threshold")

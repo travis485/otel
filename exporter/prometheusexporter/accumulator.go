@@ -477,7 +477,7 @@ func accumulateHistogramValues(prev, current, dest pmetric.HistogramDataPoint) {
 }
 
 // calculateBucketUpperBound calculates the upper bound for an exponential histogram bucket
-func calculateBucketUpperBound(scale int32, offset int32, index int) float64 {
+func calculateBucketUpperBound(scale, offset int32, index int) float64 {
 	// For exponential histograms with base = 2:
 	// Upper bound = 2^(scale + offset + index + 1)
 	return math.Pow(2, float64(scale+offset+int32(index)+1))
